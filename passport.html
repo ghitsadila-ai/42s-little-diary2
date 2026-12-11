@@ -22,45 +22,29 @@
             Every toy belongs somewhere. This is yours!
         </p>
 
-
         <section class="toy-id-card" id="toyIdCard">
 
-            <!-- HEADER -->
             <div class="toy-id-header">
                 <div>
                     <span class="toy-id-mini">
                         OFFICIAL TOY IDENTIFICATION
                     </span>
-
                     <h2>42 <span>STORY</span> 3</h2>
                 </div>
-
                 <div class="toy-id-emblem">★</div>
             </div>
 
-
-            <!-- CARD BODY -->
             <div class="toy-id-body">
 
-                <!-- PHOTO AND SIGNATURE -->
                 <div class="toy-photo-column">
 
                     <div class="toy-id-photo">
-
-                        <div class="toy-avatar" id="toyAvatar">
-                            🧸
-                        </div>
-
+                        <div class="toy-avatar" id="toyAvatar">🧸</div>
                         <img id="toyPhoto" alt="Toy photo">
-
                         <span>YOUR TOY PHOTO</span>
-
                     </div>
 
-
-                    <!-- SIGNATURE -->
                     <div class="toy-signature">
-
                         <small>TOY SIGNATURE</small>
 
                         <canvas
@@ -73,16 +57,12 @@
                             <button type="button" id="clearSignature">
                                 CLEAR
                             </button>
-
                             <span>Sign with your finger ♡</span>
                         </div>
-
                     </div>
 
                 </div>
 
-
-                <!-- PLAYER DETAILS -->
                 <div class="toy-id-details">
 
                     <div class="toy-detail">
@@ -105,8 +85,6 @@
                         <strong>42 STORY 3</strong>
                     </div>
 
-
-                    <!-- MISSION STAMPS -->
                     <div class="toy-detail toy-status-detail">
 
                         <small>TOY STATUS · MISSION STAMPS</small>
@@ -149,14 +127,10 @@
 
             </div>
 
-
-            <!-- MISSION 4 WISH -->
             <div class="toy-id-quote" id="toyWish">
                 Your wish will appear here ♡
             </div>
 
-
-            <!-- FOOTER -->
             <div class="toy-id-footer">
                 <span>THREE YEARS WITH TWS</span>
                 <span>MADE FOR 42 ♡</span>
@@ -164,10 +138,7 @@
 
         </section>
 
-
-        <!-- PHOTO UPLOAD -->
         <div class="toy-id-upload">
-
             <label for="toyPhotoUpload" id="photoUploadLabel">
                 ADD YOUR TOY PHOTO
             </label>
@@ -177,34 +148,33 @@
                 id="toyPhotoUpload"
                 accept="image/*"
                 hidden>
-
         </div>
 
-
-        <!-- ACTION BUTTONS -->
         <div class="toy-id-actions">
 
-            <button
+            <a
                 id="goToMissions"
-                class="toy-main-button">
+                class="toy-main-button toy-main-link"
+                href="missions.html">
                 START MY ADVENTURE →
-            </button>
+            </a>
 
             <button
                 id="saveToyId"
                 class="toy-main-button"
+                type="button"
                 hidden>
                 SAVE MY TOY ID CARD ♡
             </button>
 
-            <button
+            <a
                 id="viewStamps"
-                class="toy-secondary-button">
+                class="toy-secondary-button"
+                href="stamps.html">
                 VIEW MY COLLECTION
-            </button>
+            </a>
 
         </div>
-
 
         <p class="toy-id-bottom">
             YOUR STORY STARTS HERE ✦
@@ -212,9 +182,8 @@
 
     </main>
 
-
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="js/passport.js"></script>
+    <script src="passport.js"></script>
 
 </body>
 </html>
