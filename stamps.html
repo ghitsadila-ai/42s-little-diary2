@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7e8c9">
     <title>My Toy Collection | 42 STORY 3</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -23,12 +23,13 @@
             <span>Collect all four little memories!</span>
         </section>
 
-        <div class="toy-collection-progress">
+        <section class="toy-collection-progress">
             <p id="stampProgressText">0 / 4 TOYS COLLECTED</p>
+
             <div class="toy-progress-track">
                 <div id="stampProgressBar"></div>
             </div>
-        </div>
+        </section>
 
         <section class="toy-collectible-grid">
 
@@ -77,15 +78,20 @@
                 your special edition toy card!
             </p>
 
-            <button id="viewFinalPassport" hidden>
-                UNLOCK MY SPECIAL CARD →
-            </button>
+            <a
+                id="viewFinalPassport"
+                class="mission-button"
+                href="passport.html"
+                hidden
+            >
+                VIEW MY TOY ID →
+            </a>
 
         </section>
 
         <div class="toy-collection-actions">
-            <button id="backToPassport">MY TOY ID</button>
-            <button id="backToMissions">BACK TO PLAY</button>
+            <a href="passport.html" id="backToPassport">MY TOY ID</a>
+            <a href="missions.html" id="backToMissions">BACK TO PLAY</a>
         </div>
 
         <footer class="toy-collection-footer">
@@ -94,7 +100,7 @@
 
     </main>
 
-    <script src="js/stamps.js"></script>
+    <script src="stamps.js"></script>
 
 </body>
 </html>
