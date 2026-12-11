@@ -1,17 +1,18 @@
 
+// ===================================
+// 42 STORY 3 - MY TOY ID
+// ===================================
+
 document.addEventListener("DOMContentLoaded", function () {
 
-    // =====================================
-    // PLAYER INFORMATION
-    // =====================================
-
-    const nickname = localStorage.getItem("playerNickname");
+    const nickname = localStorage.getItem("playerNickname") || "YOUR NICKNAME";
     const nicknameElement = document.getElementById("passportNickname");
 
     if (nicknameElement) {
-        nicknameElement.textContent = nickname || "YOUR NICKNAME";
+        nicknameElement.textContent = nickname;
     }
 
+    // TOY ID NUMBER
     let number = localStorage.getItem("passportNumber");
 
     if (!number) {
@@ -25,10 +26,7 @@ document.addEventListener("DOMContentLoaded", function () {
         numberElement.textContent = number;
     }
 
-    // =====================================
     // MISSION 4 WISH
-    // =====================================
-
     const toyWish = document.getElementById("toyWish");
     const savedWish = localStorage.getItem("twsLetter");
 
@@ -38,10 +36,7 @@ document.addEventListener("DOMContentLoaded", function () {
             : "Your wish will appear here ♡";
     }
 
-    // =====================================
     // MISSION STAMPS
-    // =====================================
-
     let collectedStamps = [];
 
     try {
@@ -52,137 +47,92 @@ document.addEventListener("DOMContentLoaded", function () {
         collectedStamps = [];
     }
 
-    document.querySelectorAll(".mini-stamp").forEach(function (stamp) {
+    const stampElements = document.querySelectorAll(".mini-stamp");
+
+    stampElements.forEach(function (stamp) {
         const stampNumber = stamp.dataset.stamp;
+        const stampIcon = stamp.querySelector("span");
 
         if (collectedStamps.includes(stampNumber)) {
             stamp.classList.add("collected");
-            stamp.querySelector("span").textContent = "★";
+
+            if (stampIcon) {
+                stampIcon.textContent = "★";
+            }
         } else {
             stamp.classList.remove("collected");
-            stamp.querySelector("span").textContent = "✦";
+
+            if (stampIcon) {
+                stampIcon.textContent = "✦";
+            }
         }
     });
 
-    // =====================================
     // MISSION PROGRESS
-    // =====================================
-
+    const totalMissions = 4;
     const collectedCount = collectedStamps.length;
     const progress = document.getElementById("toyMissionProgress");
 
     if (progress) {
         progress.textContent =
-            `${collectedCount} / 4 MISSIONS COMPLETED`;
+            `${collectedCount} / ${totalMissions} MISSIONS COMPLETED`;
     }
 
-    // =====================================
     // TOY STATUS
-    // =====================================
-
     const toyStatus = document.getElementById("toyStatus");
     const goToMissions = document.getElementById("goToMissions");
     const saveToyId = document.getElementById("saveToyId");
 
-    if (collectedCount >= 4) {
+    if (collectedCount >= totalMissions) {
         if (toyStatus) {
             toyStatus.textContent = "ADVENTURE COMPLETED ♡";
         }
 
-        if (goToMissions) goToMissions.hidden = true;
-        if (saveToyId) saveToyId.hidden = false;
+        if (goToMissions) {
+            goToMissions.hidden = true;
+        }
 
+        if (saveToyId) {
+            saveToyId.hidden = false;
+        }
     } else {
         if (toyStatus) {
             toyStatus.textContent = "READY TO PLAY ♡";
         }
 
-        if (goToMissions) goToMissions.hidden = false;
-        if (saveToyId) saveToyId.hidden = true;
+        if (goToMissions) {
+            goToMissions.hidden = false;
+        }
+
+        if (saveToyId) {
+            saveToyId.hidden = true;
+        }
     }
 
-    // =====================================
-    // NAVIGATION
-    // =====================================
-
-    if (goToMissions) {
-        goToMissions.addEventListener("click", function () {
-            window.location.href = "missions.html";
-        });
-    }
-
-    const viewStamps = document.getElementById("viewStamps");
-
-    if (viewStamps) {
-        viewStamps.addEventListener("click", function () {
-            window.location.href = "stamps.html";
-        });
-    }
-
-    // =====================================
-    // PHOTO UPLOAD - MOBILE FRIENDLY
-    // =====================================
-
+    // PHOTO UPLOAD
     const photoUpload = document.getElementById("toyPhotoUpload");
     const toyPhoto = document.getElementById("toyPhoto");
     const toyAvatar = document.getElementById("toyAvatar");
 
+    // Support both old and new photo keys
+    const savedPhoto =
+        localStorage.getItem("toyIdPhoto") ||
+        localStorage.getItem("passportPhoto");
+
     function displayPhoto(photoData) {
-        if (!toyPhoto || !toyAvatar) return;
+        if (!toyPhoto || !toyAvatar || !photoData) return;
 
         toyPhoto.src = photoData;
         toyPhoto.style.display = "block";
         toyAvatar.style.display = "none";
     }
 
-    const savedPhoto = localStorage.getItem("toyIdPhoto");
-
     if (savedPhoto) {
         displayPhoto(savedPhoto);
     }
 
-    // Compress image before saving to localStorage
-    function compressPhoto(file) {
-        return new Promise(function (resolve, reject) {
-            const image = new Image();
-            const objectURL = URL.createObjectURL(file);
-
-            image.onload = function () {
-                URL.revokeObjectURL(objectURL);
-
-                const maxSize = 1000;
-                let width = image.width;
-                let height = image.height;
-
-                if (width > height && width > maxSize) {
-                    height = Math.round(height * maxSize / width);
-                    width = maxSize;
-                } else if (height >= width && height > maxSize) {
-                    width = Math.round(width * maxSize / height);
-                    height = maxSize;
-                }
-
-                const canvas = document.createElement("canvas");
-                canvas.width = width;
-                canvas.height = height;
-
-                const ctx = canvas.getContext("2d");
-                ctx.drawImage(image, 0, 0, width, height);
-
-                resolve(canvas.toDataURL("image/jpeg", 0.75));
-            };
-
-            image.onerror = function () {
-                URL.revokeObjectURL(objectURL);
-                reject(new Error("This image format could not be opened."));
-            };
-
-            image.src = objectURL;
-        });
-    }
-
     if (photoUpload) {
-        photoUpload.addEventListener("change", async function (event) {
+        photoUpload.addEventListener("change", function (event) {
             const file = event.target.files[0];
 
             if (!file) return;
@@ -192,40 +142,32 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            try {
-                const compressedImage = await compressPhoto(file);
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                const imageData = e.target.result;
 
                 try {
-                    localStorage.setItem("toyIdPhoto", compressedImage);
-                } catch (storageError) {
-                    throw new Error(
-                        "Your browser storage is full. Please clear some browser storage and try again."
-                    );
+                    localStorage.setItem("toyIdPhoto", imageData);
+                    localStorage.setItem("passportPhoto", imageData);
+                } catch (error) {
+                    alert("The image is too large. Please choose a smaller photo.");
+                    return;
                 }
 
-                displayPhoto(compressedImage);
+                displayPhoto(imageData);
+            };
 
-                alert("Your toy photo has been saved! ♡");
-
-            } catch (error) {
-                console.error(error);
-                alert("Photo could not be saved: " + error.message);
-            }
-
-            // Allow selecting the same photo again
-            event.target.value = "";
+            reader.readAsDataURL(file);
         });
     }
 
-    // =====================================
-    // SIGNATURE - TOUCH AND MOUSE
-    // =====================================
-
-    const signatureCanvas = document.getElementById("signatureCanvas");
+    // SIGNATURE
+    const canvas = document.getElementById("signatureCanvas");
     const clearSignature = document.getElementById("clearSignature");
 
-    if (signatureCanvas) {
-        const ctx = signatureCanvas.getContext("2d");
+    if (canvas) {
+        const ctx = canvas.getContext("2d");
 
         let drawing = false;
         let hasSignature = false;
@@ -235,20 +177,16 @@ document.addEventListener("DOMContentLoaded", function () {
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
 
-        const savedSignature = localStorage.getItem("toyIdSignature");
+        // Support old and new signature keys
+        const savedSignature =
+            localStorage.getItem("toyIdSignature") ||
+            localStorage.getItem("passportSignature");
 
         if (savedSignature) {
             const savedImage = new Image();
 
             savedImage.onload = function () {
-                ctx.drawImage(
-                    savedImage,
-                    0,
-                    0,
-                    signatureCanvas.width,
-                    signatureCanvas.height
-                );
-
+                ctx.drawImage(savedImage, 0, 0);
                 hasSignature = true;
             };
 
@@ -256,22 +194,25 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         function getPosition(event) {
-            const rect = signatureCanvas.getBoundingClientRect();
+            const rect = canvas.getBoundingClientRect();
 
             return {
                 x: (event.clientX - rect.left) *
-                    (signatureCanvas.width / rect.width),
+                    (canvas.width / rect.width),
 
                 y: (event.clientY - rect.top) *
-                    (signatureCanvas.height / rect.height)
+                    (canvas.height / rect.height)
             };
         }
 
-        signatureCanvas.addEventListener("pointerdown", function (event) {
+        canvas.addEventListener("pointerdown", function (event) {
             event.preventDefault();
 
             drawing = true;
-            signatureCanvas.setPointerCapture(event.pointerId);
+
+            if (canvas.setPointerCapture) {
+                canvas.setPointerCapture(event.pointerId);
+            }
 
             const position = getPosition(event);
 
@@ -279,7 +220,7 @@ document.addEventListener("DOMContentLoaded", function () {
             ctx.moveTo(position.x, position.y);
         });
 
-        signatureCanvas.addEventListener("pointermove", function (event) {
+        canvas.addEventListener("pointermove", function (event) {
             if (!drawing) return;
 
             event.preventDefault();
@@ -299,40 +240,30 @@ document.addEventListener("DOMContentLoaded", function () {
             ctx.closePath();
 
             if (hasSignature) {
-                try {
-                    localStorage.setItem(
-                        "toyIdSignature",
-                        signatureCanvas.toDataURL("image/png")
-                    );
-                } catch (error) {
-                    alert("Signature could not be saved. Browser storage may be full.");
-                }
+                const signatureData = canvas.toDataURL("image/png");
+
+                localStorage.setItem("toyIdSignature", signatureData);
+                localStorage.setItem("passportSignature", signatureData);
             }
         }
 
-        signatureCanvas.addEventListener("pointerup", finishDrawing);
-        signatureCanvas.addEventListener("pointercancel", finishDrawing);
-        signatureCanvas.addEventListener("lostpointercapture", finishDrawing);
+        canvas.addEventListener("pointerup", finishDrawing);
+        canvas.addEventListener("pointercancel", finishDrawing);
+        canvas.addEventListener("lostpointercapture", finishDrawing);
 
         if (clearSignature) {
             clearSignature.addEventListener("click", function () {
-                ctx.clearRect(
-                    0,
-                    0,
-                    signatureCanvas.width,
-                    signatureCanvas.height
-                );
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
 
                 hasSignature = false;
+
                 localStorage.removeItem("toyIdSignature");
+                localStorage.removeItem("passportSignature");
             });
         }
     }
 
-    // =====================================
-    // SAVE TOY ID CARD - MOBILE & DESKTOP
-    // =====================================
-
+    // SAVE TOY ID CARD
     if (saveToyId) {
         saveToyId.addEventListener("click", async function () {
             const card = document.getElementById("toyIdCard");
@@ -344,37 +275,28 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            const originalText = saveToyId.textContent;
-
             try {
-                saveToyId.disabled = true;
-                saveToyId.textContent = "PREPARING YOUR TOY ID...";
-
-                const cardCanvas = await html2canvas(card, {
-                    scale: 2,
+                const canvasImage = await html2canvas(card, {
+                    scale: 3,
                     backgroundColor: null,
-                    useCORS: true,
-                    allowTaint: false,
-                    logging: false
+                    useCORS: true
                 });
 
-                const imageBlob = await new Promise(function (resolve) {
-                    cardCanvas.toBlob(resolve, "image/png");
+                const imageBlob = await new Promise(resolve => {
+                    canvasImage.toBlob(resolve, "image/png");
                 });
 
                 if (!imageBlob) {
-                    throw new Error("Could not create the card image.");
+                    throw new Error("Unable to create image.");
                 }
 
                 const imageFile = new File(
                     [imageBlob],
-                    "42-story-3-my-toy-id.png",
+                    "my-toy-id-card.png",
                     { type: "image/png" }
                 );
 
-                // Preferred: native mobile share menu
                 if (
-                    navigator.share &&
                     navigator.canShare &&
                     navigator.canShare({ files: [imageFile] })
                 ) {
@@ -383,54 +305,26 @@ document.addEventListener("DOMContentLoaded", function () {
                         title: "My Toy ID Card",
                         text: "My 42 STORY 3 Adventure ♡"
                     });
-
                 } else {
-                    // Mobile fallback: open image in a new tab
                     const imageURL = URL.createObjectURL(imageBlob);
+                    const downloadLink = document.createElement("a");
 
-                    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-                        const newTab = window.open(imageURL, "_blank");
+                    downloadLink.href = imageURL;
+                    downloadLink.download = "my-toy-id-card.png";
+                    document.body.appendChild(downloadLink);
+                    downloadLink.click();
+                    downloadLink.remove();
 
-                        if (!newTab) {
-                            window.location.href = imageURL;
-                        }
-
-                        alert(
-                            "Your Toy ID is ready! ♡\n\n" +
-                            "In the opened image, press and hold the picture, " +
-                            "then choose Save Image or Download Image."
-                        );
-
-                    } else {
-                        // Desktop download
-                        const downloadLink = document.createElement("a");
-
-                        downloadLink.href = imageURL;
-                        downloadLink.download = "42-story-3-my-toy-id.png";
-
-                        document.body.appendChild(downloadLink);
-                        downloadLink.click();
-                        downloadLink.remove();
-
-                        setTimeout(function () {
-                            URL.revokeObjectURL(imageURL);
-                        }, 10000);
-                    }
+                    setTimeout(function () {
+                        URL.revokeObjectURL(imageURL);
+                    }, 1000);
                 }
 
             } catch (error) {
                 if (error.name !== "AbortError") {
-                    console.error("Toy ID export error:", error);
-
-                    alert(
-                        "Sorry! Your Toy ID could not be saved.\n\n" +
-                        error.message
-                    );
+                    console.error(error);
+                    alert("Sorry! Your Toy ID could not be saved.");
                 }
-
-            } finally {
-                saveToyId.disabled = false;
-                saveToyId.textContent = originalText;
             }
         });
     }
