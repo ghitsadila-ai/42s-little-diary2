@@ -30,7 +30,7 @@ const PLAYER_KEYS = [
 ];
 
 // ===================================
-// API CONNECTION
+// SEND DATA TO GOOGLE SHEETS
 // ===================================
 
 async function sendToDatabase(data) {
@@ -95,6 +95,7 @@ function saveCurrentPlayer(profiles, username) {
             JSON.stringify(profiles)
         );
     } catch (error) {
+
         delete profile.passportPhoto;
         delete profile.passportSignature;
         delete profile.toyIdPhoto;
@@ -108,12 +109,16 @@ function saveCurrentPlayer(profiles, username) {
                 JSON.stringify(profiles)
             );
         } catch (secondError) {
-            console.error("Could not save local profile:", secondError);
+            console.error(
+                "Could not save local profile:",
+                secondError
+            );
         }
     }
 }
 
 function loadPlayer(profiles, username) {
+
     PLAYER_KEYS.forEach(key => {
         localStorage.removeItem(key);
     });
@@ -128,28 +133,38 @@ function loadPlayer(profiles, username) {
 }
 
 // ===================================
-// RESTORE DATABASE PROGRESS
+// RESTORE PLAYER FROM DATABASE
 // ===================================
 
 function restoreDatabasePlayer(player) {
     if (!player) return;
 
     if (player.nickname) {
-        localStorage.setItem("playerNickname", player.nickname);
+        localStorage.setItem(
+            "playerNickname",
+            player.nickname
+        );
     }
 
     if (player.xUsername) {
-        localStorage.setItem("playerUsername", player.xUsername);
+        localStorage.setItem(
+            "playerUsername",
+            player.xUsername
+        );
     }
 
     if (player.toyId) {
-        localStorage.setItem("passportNumber", player.toyId);
+        localStorage.setItem(
+            "passportNumber",
+            player.toyId
+        );
     }
 
     const completed = [];
     const stamps = [];
 
     for (let i = 1; i <= 4; i++) {
+
         const status = player["mission" + i + "Status"];
 
         if (status === "COMPLETED") {
@@ -174,16 +189,21 @@ function restoreDatabasePlayer(player) {
     );
 
     if (player.twsLetter) {
-        localStorage.setItem("twsLetter", player.twsLetter);
+        localStorage.setItem(
+            "twsLetter",
+            player.twsLetter
+        );
     }
 }
 
 // ===================================
-// REGISTER FORM
+// REGISTRATION PROCESS
 // ===================================
 
 if (registerForm) {
+
     registerForm.addEventListener("submit", async function(event) {
+
         event.preventDefault();
 
         const submitButton = registerForm.querySelector(
@@ -206,7 +226,9 @@ if (registerForm) {
         const username = normalizeUsername(usernameInput);
 
         if (!/^[a-zA-Z0-9_]{1,15}$/.test(username)) {
-            alert("Please enter a valid X username (maximum 15 characters).");
+            alert(
+                "Please enter a valid X username (maximum 15 characters)."
+            );
             return;
         }
 
@@ -218,18 +240,22 @@ if (registerForm) {
             ""
         );
 
-        // Save previous player's local progress
-        if (previousUsername && previousUsername !== username) {
+        if (
+            previousUsername &&
+            previousUsername !== username
+        ) {
             saveCurrentPlayer(profiles, previousUsername);
         }
 
         if (submitButton) {
             submitButton.disabled = true;
-            submitButton.textContent = "CONNECTING TO TOY FACTORY...";
+            submitButton.textContent =
+                "CONNECTING TO TOY FACTORY...";
         }
 
         try {
-            // Check whether this X username already exists
+
+            // CHECK EXISTING PLAYER
             let result = await sendToDatabase({
                 action: "getPlayer",
                 xUsername: username
@@ -238,13 +264,14 @@ if (registerForm) {
             let player;
 
             if (result.success && result.player) {
-                // Existing player: restore their database progress
+
+                // EXISTING PLAYER
                 player = result.player;
 
                 loadPlayer(profiles, username);
+
                 restoreDatabasePlayer(player);
 
-                // Keep the nickname stored in the database
                 if (player.nickname) {
                     localStorage.setItem(
                         "playerNickname",
@@ -253,7 +280,8 @@ if (registerForm) {
                 }
 
             } else {
-                // New player: create database registration
+
+                // NEW PLAYER
                 loadPlayer(profiles, username);
 
                 result = await sendToDatabase({
@@ -274,12 +302,22 @@ if (registerForm) {
                     restoreDatabasePlayer(player);
                 }
 
-                localStorage.setItem("playerNickname", nickname);
+                localStorage.setItem(
+                    "playerNickname",
+                    nickname
+                );
             }
 
-            // Save active player identity
-            localStorage.setItem("playerUsername", username);
-            localStorage.setItem(ACTIVE_USER_KEY, username);
+            // SAVE PLAYER IDENTITY
+            localStorage.setItem(
+                "playerUsername",
+                username
+            );
+
+            localStorage.setItem(
+                ACTIVE_USER_KEY,
+                username
+            );
 
             if (player && player.toyId) {
                 localStorage.setItem(
@@ -288,21 +326,25 @@ if (registerForm) {
                 );
             }
 
-            // Create local Toy ID only if database did not return one
             if (!localStorage.getItem("passportNumber")) {
-                const number =
-                    "42-" + Math.floor(100000 + Math.random() * 900000);
 
-                localStorage.setItem("passportNumber", number);
+                const number =
+                    "42-" +
+                    Math.floor(100000 + Math.random() * 900000);
+
+                localStorage.setItem(
+                    "passportNumber",
+                    number
+                );
             }
 
-            // Save current profile locally
             saveCurrentPlayer(profiles, username);
 
-            // Continue to Toy ID
+            // GO TO TOY ID
             window.location.href = "passport.html";
 
         } catch (error) {
+
             console.error("Registration error:", error);
 
             alert(
@@ -313,8 +355,11 @@ if (registerForm) {
 
             if (submitButton) {
                 submitButton.disabled = false;
-                submitButton.textContent = "CREATE MY TOY ID →";
+                submitButton.textContent =
+                    "CREATE MY TOY ID →";
             }
         }
+
     });
+
 }
