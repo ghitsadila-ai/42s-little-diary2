@@ -5425,3 +5425,46 @@ a.toybox-start-button:hover {
 a.toybox-start-button:active {
     transform: translateY(3px);
 }
+/* =====================================
+   42 STORY 3 - FINAL NAVIGATION PATCH
+===================================== */
+
+/* Collection navigation links */
+.toy-collection-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border: 2px solid white;
+    border-radius: 25px;
+    background: #e3f5ff;
+    color: #527b9b;
+    font-size: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.toy-collection-actions a:hover {
+    background: #fff2d9;
+    transform: translateY(-2px);
+}
+
+/* Keep hidden elements hidden */
+[hidden] {
+    display: none !important;
+}
+
+/* Prevent mobile horizontal overflow */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img,
+canvas {
+    max-width: 100%;
+}
