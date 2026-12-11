@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Toy ID | 42 STORY 3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="toy-id-page">
+
+    <main class="toy-id-wrapper">
+
+        <p class="toy-id-top-label">
+            ✦ 42 STORY 3 • TOY FACTORY ✦
+        </p>
+
+        <h1>MY TOY ID CARD</h1>
+
+        <p class="toy-id-subtitle">
+            Every toy belongs somewhere. This is yours!
+        </p>
+
+
+        <section class="toy-id-card" id="toyIdCard">
+
+            <!-- HEADER -->
+            <div class="toy-id-header">
+                <div>
+                    <span class="toy-id-mini">
+                        OFFICIAL TOY IDENTIFICATION
+                    </span>
+
+                    <h2>42 <span>STORY</span> 3</h2>
+                </div>
+
+                <div class="toy-id-emblem">★</div>
+            </div>
+
+
+            <!-- CARD BODY -->
+            <div class="toy-id-body">
+
+                <!-- PHOTO AND SIGNATURE -->
+                <div class="toy-photo-column">
+
+                    <div class="toy-id-photo">
+
+                        <div class="toy-avatar" id="toyAvatar">
+                            🧸
+                        </div>
+
+                        <img id="toyPhoto" alt="Toy photo">
+
+                        <span>YOUR TOY PHOTO</span>
+
+                    </div>
+
+
+                    <!-- SIGNATURE -->
+                    <div class="toy-signature">
+
+                        <small>TOY SIGNATURE</small>
+
+                        <canvas
+                            id="signatureCanvas"
+                            width="600"
+                            height="180">
+                        </canvas>
+
+                        <div class="signature-actions">
+                            <button type="button" id="clearSignature">
+                                CLEAR
+                            </button>
+
+                            <span>Sign with your finger ♡</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PLAYER DETAILS -->
+                <div class="toy-id-details">
+
+                    <div class="toy-detail">
+                        <small>TOY NAME</small>
+                        <strong id="passportNickname">YOUR NICKNAME</strong>
+                    </div>
+
+                    <div class="toy-detail">
+                        <small>TOY ID NUMBER</small>
+                        <strong id="passportNumber">42-000000</strong>
+                    </div>
+
+                    <div class="toy-detail">
+                        <small>TOY ORGANIZATION</small>
+                        <strong>42</strong>
+                    </div>
+
+                    <div class="toy-detail">
+                        <small>ISSUED BY</small>
+                        <strong>42 STORY 3</strong>
+                    </div>
+
+
+                    <!-- MISSION STAMPS -->
+                    <div class="toy-detail toy-status-detail">
+
+                        <small>TOY STATUS · MISSION STAMPS</small>
+
+                        <div class="toy-status-stamps">
+
+                            <div class="mini-stamp" data-stamp="1">
+                                <span>✦</span>
+                                <small>THE PLAYROOM</small>
+                            </div>
+
+                            <div class="mini-stamp" data-stamp="2">
+                                <span>✦</span>
+                                <small>THE MUSIC BOX</small>
+                            </div>
+
+                            <div class="mini-stamp" data-stamp="3">
+                                <span>✦</span>
+                                <small>THE MYSTERY BOX</small>
+                            </div>
+
+                            <div class="mini-stamp" data-stamp="4">
+                                <span>✦</span>
+                                <small>THE MEMORY CORNER</small>
+                            </div>
+
+                        </div>
+
+                        <p id="toyMissionProgress">
+                            0 / 4 MISSIONS COMPLETED
+                        </p>
+
+                        <strong class="toy-status" id="toyStatus">
+                            READY TO PLAY ♡
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MISSION 4 WISH -->
+            <div class="toy-id-quote" id="toyWish">
+                Your wish will appear here ♡
+            </div>
+
+
+            <!-- FOOTER -->
+            <div class="toy-id-footer">
+                <span>THREE YEARS WITH TWS</span>
+                <span>MADE FOR 42 ♡</span>
+            </div>
+
+        </section>
+
+
+        <!-- PHOTO UPLOAD -->
+        <div class="toy-id-upload">
+
+            <label for="toyPhotoUpload" id="photoUploadLabel">
+                ADD YOUR TOY PHOTO
+            </label>
+
+            <input
+                type="file"
+                id="toyPhotoUpload"
+                accept="image/*"
+                hidden>
+
+        </div>
+
+
+        <!-- ACTION BUTTONS -->
+        <div class="toy-id-actions">
+
+            <button
+                id="goToMissions"
+                class="toy-main-button">
+                START MY ADVENTURE →
+            </button>
+
+            <button
+                id="saveToyId"
+                class="toy-main-button"
+                hidden>
+                SAVE MY TOY ID CARD ♡
+            </button>
+
+            <button
+                id="viewStamps"
+                class="toy-secondary-button">
+                VIEW MY COLLECTION
+            </button>
+
+        </div>
+
+
+        <p class="toy-id-bottom">
+            YOUR STORY STARTS HERE ✦
+        </p>
+
+    </main>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="js/passport.js"></script>
+
+</body>
+</html>

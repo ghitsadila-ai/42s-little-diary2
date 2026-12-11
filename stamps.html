@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Toy Collection | 42 STORY 3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="toy-collection-page">
+
+    <main class="toy-collection-container">
+
+        <header class="toy-collection-header">
+            <a href="missions.html">← TOYBOX WORLD</a>
+            <span>42 STORY 3 ✦</span>
+        </header>
+
+        <section class="toy-collection-intro">
+            <p>YOUR LITTLE TREASURE BOX</p>
+            <h1>MY TOY COLLECTION</h1>
+            <span>Collect all four little memories!</span>
+        </section>
+
+        <div class="toy-collection-progress">
+            <p id="stampProgressText">0 / 4 TOYS COLLECTED</p>
+            <div class="toy-progress-track">
+                <div id="stampProgressBar"></div>
+            </div>
+        </div>
+
+        <section class="toy-collectible-grid">
+
+            <article class="collectible-card" id="stamp1">
+                <div class="collectible-emoji">🧩</div>
+                <span class="collectible-number">TOY 01</span>
+                <h3>THE PLAYROOM</h3>
+                <p>Little Knowledge Keeper</p>
+                <span class="stamp-status">LOCKED</span>
+            </article>
+
+            <article class="collectible-card" id="stamp2">
+                <div class="collectible-emoji">🎵</div>
+                <span class="collectible-number">TOY 02</span>
+                <h3>THE MUSIC BOX</h3>
+                <p>Melody Collector</p>
+                <span class="stamp-status">LOCKED</span>
+            </article>
+
+            <article class="collectible-card" id="stamp3">
+                <div class="collectible-emoji">🎁</div>
+                <span class="collectible-number">TOY 03</span>
+                <h3>THE MYSTERY BOX</h3>
+                <p>Secret Finder</p>
+                <span class="stamp-status">LOCKED</span>
+            </article>
+
+            <article class="collectible-card" id="stamp4">
+                <div class="collectible-emoji">✉️</div>
+                <span class="collectible-number">TOY 04</span>
+                <h3>THE MEMORY CORNER</h3>
+                <p>Little Wish Keeper</p>
+                <span class="stamp-status">LOCKED</span>
+            </article>
+
+        </section>
+
+        <section class="toy-collection-final">
+
+            <div class="final-toy-icon">🧸</div>
+
+            <h2>ONE MORE THING...</h2>
+
+            <p>
+                Complete all four challenges to unlock
+                your special edition toy card!
+            </p>
+
+            <button id="viewFinalPassport" hidden>
+                UNLOCK MY SPECIAL CARD →
+            </button>
+
+        </section>
+
+        <div class="toy-collection-actions">
+            <button id="backToPassport">MY TOY ID</button>
+            <button id="backToMissions">BACK TO PLAY</button>
+        </div>
+
+        <footer class="toy-collection-footer">
+            EVERY LITTLE TOY HAS A STORY ♡
+        </footer>
+
+    </main>
+
+    <script src="js/stamps.js"></script>
+
+</body>
+</html>
