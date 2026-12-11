@@ -5408,3 +5408,20 @@ body.stamp-page {
         object-fit: cover;
     }
 }
+a.toybox-start-button {
+    display: inline-block;
+    position: relative;
+    z-index: 10;
+    text-decoration: none;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+a.toybox-start-button:hover {
+    transform: translateY(-4px);
+}
+
+a.toybox-start-button:active {
+    transform: translateY(3px);
+}
