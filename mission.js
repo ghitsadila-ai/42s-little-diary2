@@ -13,7 +13,19 @@ const questionProgress = document.getElementById("questionProgress");
 const nextQuestion = document.getElementById("nextQuestion");
 const backToMissions = document.getElementById("backToMissions");
 
-const missionNumber = localStorage.getItem("currentMission");
+// ==========================================
+// GET MISSION NUMBER FROM URL
+// ==========================================
+
+const missionParams = new URLSearchParams(window.location.search);
+
+const missionNumber =
+    missionParams.get("mission") ||
+    localStorage.getItem("currentMission");
+
+if (missionNumber) {
+    localStorage.setItem("currentMission", missionNumber);
+}
 
 // ==========================================
 // GOOGLE SHEETS DATABASE CONNECTION
