@@ -1,89 +1,78 @@
+// ======================================
+// 42 STORY 3 - TOY COLLECTION
+// Mission Stamp & Progress Display
+// ======================================
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const collectedStamps = JSON.parse(
-        localStorage.getItem("collectedStamps") || "[]"
-    ).map(String);
+    const TOTAL_TOYS = 4;
 
-    const totalToys = 4;
-    const collectedCount = collectedStamps.length;
+    function readArray(key) {
+        try {
+            const value = JSON.parse(localStorage.getItem(key) || "[]");
+            return Array.isArray(value) ? value.map(String) : [];
+        } catch (error) {
+            console.error("Could not read " + key, error);
+            return [];
+        }
+    }
 
-    const progressText =
-        document.getElementById("stampProgressText");
+    // Read both progress records.
+    // This helps keep stamps visible if one of the two keys is missing.
+    const completedMissions = readArray("completedMissions");
+    const collectedStamps = readArray("collectedStamps");
 
-    const progressBar =
-        document.getElementById("stampProgressBar");
+    const allCollected = [...new Set([
+        ...completedMissions,
+        ...collectedStamps
+    ])].filter(number => {
+        return ["1", "2", "3", "4"].includes(number);
+    });
+
+    // Keep both local records synchronized.
+    localStorage.setItem("completedMissions", JSON.stringify(allCollected));
+    localStorage.setItem("collectedStamps", JSON.stringify(allCollected));
+
+    const collectedCount = allCollected.length;
+
+    // Update progress text.
+    const progressText = document.getElementById("stampProgressText");
 
     if (progressText) {
         progressText.textContent =
-            `${collectedCount} / ${totalToys} TOYS COLLECTED`;
+            `${collectedCount} / ${TOTAL_TOYS} TOYS COLLECTED`;
     }
+
+    // Update progress bar.
+    const progressBar = document.getElementById("stampProgressBar");
 
     if (progressBar) {
-        progressBar.style.width =
-            `${(collectedCount / totalToys) * 100}%`;
+        const percentage = (collectedCount / TOTAL_TOYS) * 100;
+        progressBar.style.width = percentage + "%";
     }
 
-    // Periksa setiap collectible
-    for (let i = 1; i <= totalToys; i++) {
+    // Update each collectible card.
+    for (let i = 1; i <= TOTAL_TOYS; i++) {
 
-        const card = document.getElementById(`stamp${i}`);
+        const card = document.getElementById("stamp" + i);
 
         if (!card) continue;
 
         const status = card.querySelector(".stamp-status");
+        const isCollected = allCollected.includes(String(i));
 
-        if (collectedStamps.includes(String(i))) {
+        card.classList.toggle("collected", isCollected);
 
-            card.classList.add("collected");
-
-            if (status) {
-                status.textContent = "COLLECTED ♡";
-            }
-
-        } else {
-
-            card.classList.remove("collected");
-
-            if (status) {
-                status.textContent = "LOCKED";
-            }
-
+        if (status) {
+            status.textContent = isCollected ? "COLLECTED ♡" : "LOCKED";
         }
     }
 
-    // Buka kartu akhir setelah semua collectible terkumpul
-    const finalButton =
-        document.getElementById("viewFinalPassport");
+    // Unlock the Toy ID button only after all four missions are completed.
+    const finalButton = document.getElementById("viewFinalPassport");
 
-    if (finalButton && collectedCount >= totalToys) {
-        finalButton.textContent = "BACK TO MY TOY ID CARD";
-
-        finalButton.hidden = false;
-
-        finalButton.addEventListener("click", function () {
-           window.location.href = "passport.html";
-        });
-
-    }
-
-    // Navigasi
-    const backToPassport =
-        document.getElementById("backToPassport");
-
-    const backToMissions =
-        document.getElementById("backToMissions");
-
-    if (backToPassport) {
-        backToPassport.addEventListener("click", function () {
-            window.location.href = "passport.html";
-        });
-    }
-
-    if (backToMissions) {
-        backToMissions.addEventListener("click", function () {
-            window.location.href = "missions.html";
-        });
+    if (finalButton) {
+        finalButton.hidden = collectedCount < TOTAL_TOYS;
     }
 
 });
