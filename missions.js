@@ -1,7 +1,6 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Greeting pemain
+    // Ambil nickname pemain
     const nickname = localStorage.getItem("playerNickname");
     const greeting = document.getElementById("playerGreeting");
 
@@ -10,33 +9,23 @@ document.addEventListener("DOMContentLoaded", function () {
             `Hey, ${nickname || "little toy"}! Ready to play? ♡`;
     }
 
-    // Buka masing-masing area permainan
-    const missionButtons =
-        document.querySelectorAll(".mission-button");
+    // Tampilkan status misi
+    const completedMissions = JSON.parse(
+        localStorage.getItem("completedMissions") || "[]"
+    );
 
-    missionButtons.forEach(function (button) {
+    document.querySelectorAll(".world-card").forEach(function (card, index) {
 
-        button.addEventListener("click", function () {
+        const missionNumber = String(index + 1);
+        const button = card.querySelector(".mission-button");
 
-            const missionNumber =
-                button.getAttribute("data-mission");
+        if (!button) return;
 
-            localStorage.setItem("currentMission", missionNumber);
-
-            window.location.href = "mission.html";
-
-        });
+        if (completedMissions.includes(missionNumber)) {
+            button.textContent = "COMPLETED ✓";
+            button.classList.add("mission-completed");
+        }
 
     });
-
-    // Buka koleksi
-    const collectionButton =
-        document.getElementById("viewCollection");
-
-    if (collectionButton) {
-        collectionButton.addEventListener("click", function () {
-            window.location.href = "stamps.html";
-        });
-    }
 
 });
