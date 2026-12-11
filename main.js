@@ -1,13 +1,8 @@
 // ===================================
-// 42'S LITTLE DIARY
+// 42 STORY 3
 // MAIN JAVASCRIPT
 // ===================================
 
-// Tombol untuk membuka diary
-const startButton = document.getElementById("startButton");
-
-if (startButton) {
-    startButton.addEventListener("click", function () {
-        window.location.href = "register.html";
-    });
-}
+document.addEventListener("DOMContentLoaded", function () {
+    console.log("Welcome to 42 STORY 3!");
+});
