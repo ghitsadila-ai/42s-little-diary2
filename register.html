@@ -1,8 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7e8c9">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Toy Registration | 42 STORY 3</title>
     <link rel="stylesheet" href="style.css">
@@ -25,14 +26,9 @@
 
             <div class="toy-register-icon">🧸</div>
 
-            <p class="toy-register-label">
-                NEW TOY APPLICATION
-            </p>
+            <p class="toy-register-label">NEW TOY APPLICATION</p>
 
-            <h1>
-                JOIN THE<br>
-                <span>TOYBOX!</span>
-            </h1>
+            <h1>JOIN THE<br><span>TOYBOX!</span></h1>
 
             <p class="toy-register-description">
                 Every little toy needs an identity.
@@ -47,14 +43,14 @@
                     <input
                         type="text"
                         id="nickname"
+                        name="nickname"
                         maxlength="20"
                         placeholder="Enter your nickname..."
+                        autocomplete="nickname"
                         required
                     >
 
-                    <small>
-                        This name will appear on your toy card ♡
-                    </small>
+                    <small>This name will appear on your toy card ♡</small>
                 </div>
 
                 <div class="toy-form-group">
@@ -63,14 +59,16 @@
                     <input
                         type="text"
                         id="username"
-                        maxlength="30"
+                        name="username"
+                        maxlength="16"
                         placeholder="@yourusername"
+                        autocomplete="username"
+                        autocapitalize="none"
+                        spellcheck="false"
                         required
                     >
 
-                    <small>
-                        For anniversary participation records.
-                    </small>
+                    <small>Use the same X username throughout your adventure.</small>
                 </div>
 
                 <div class="toy-registration-note">
@@ -78,12 +76,11 @@
                     Your adventure is about to begin!
                 </div>
 
-                <button
-                    type="submit"
-                    class="toy-register-button"
-                >
+                <button type="submit" class="toy-register-button">
                     CREATE MY TOY ID →
                 </button>
+
+                <p id="registerMessage" role="status" aria-live="polite"></p>
 
             </form>
 
@@ -100,7 +97,6 @@
 
     </main>
 
-    <!-- FILE REGISTER JS ADA DI ROOT REPOSITORY -->
     <script src="register.js"></script>
 
 </body>
